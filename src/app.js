@@ -136,7 +136,7 @@ function drag(e,key,i,b){
 }
 
 function draw(){for(const k in T){T[k].v.sort((a,b)=>a-b);track(k)}chart()}
-for(const w of WHEEL_SIZES)$('wheel').add(new Option(`${w.label} (${w.bsd} mm)`,w.bsd,false,w.id==='700c'));
+for(const w of WHEEL_SIZES)$('wheel').add(new Option(`${w.label} · ${w.bsd} mm`,w.bsd,false,w.id==='700c'));
 function tireChanged(){
  const w=+$('width').value;
  $('widthv').value=`${w} mm (${(w/25.4).toFixed(2)}")`;
