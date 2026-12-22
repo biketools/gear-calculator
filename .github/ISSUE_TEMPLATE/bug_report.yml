@@ -1,0 +1,15 @@
+name: Bug report
+description: Something is wrong or confusing
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the chainrings, cogs, tire size and view if it's a wrong number.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device

@@ -1,0 +1,11 @@
+{
+  "name": "gear-calculator",
+  "version": "0.1.0",
+  "description": "A bicycle gear calculator: compare chainrings and cassettes by gear inches and speed.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test"
+  }
+}
