@@ -39,6 +39,7 @@ export const WHEEL_SIZES = [
   { id: '26', label: '26"', bsd: 559 },
   { id: '650b', label: '650B/27.5"', bsd: 584 },
   { id: '700c', label: '700c/29"', bsd: 622 },
+  { id: '27', label: '27"', bsd: 630 },
   { id: '32', label: '32"', bsd: 686 },
 ];
 

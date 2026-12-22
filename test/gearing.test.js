@@ -40,7 +40,7 @@ import { WHEEL_SIZES, wheelCircumference, TIRE_WIDTH_MIN, TIRE_WIDTH_MAX } from 
 
 test('WHEEL_SIZES: ISO bead seat diameters', () => {
   const bsd = Object.fromEntries(WHEEL_SIZES.map((w) => [w.id, w.bsd]));
-  assert.deepEqual(bsd, { 16: 305, 18: 355, 20: 406, 24: 507, 26: 559, '650b': 584, '700c': 622, 32: 686 });
+  assert.deepEqual(bsd, { 16: 305, 18: 355, 20: 406, 24: 507, 26: 559, '650b': 584, '700c': 622, 27: 630, 32: 686 });
 });
 
 test('wheelCircumference: 700c matches common rolling-circumference charts within 1%', () => {
