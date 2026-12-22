@@ -1,4 +1,4 @@
-import { gearInches, speed as speedFor, totalRange, derailleurCapacity, stepPercent } from './gearing.js';
+import { gearInches, speed as speedFor, totalRange, derailleurCapacity, stepPercent, WHEEL_SIZES, wheelCircumference } from './gearing.js';
 
 const $=id=>document.getElementById(id);
 const T={rings:{v:[40],min:20,max:60,most:3},cogs:{v:[11,13,15,17,19,21,24,28,32,36,40,46],min:9,max:52,most:14}};
@@ -136,8 +136,16 @@ function drag(e,key,i,b){
 }
 
 function draw(){for(const k in T){T[k].v.sort((a,b)=>a-b);track(k)}chart()}
-$('tire').onchange=e=>{circ=+e.target.value;$('circ').value=circ;chart()};
-$('circ').oninput=e=>{const v=+e.target.value;if(v>=1000&&v<=2600){circ=v;chart()}};
+for(const w of WHEEL_SIZES)$('wheel').add(new Option(`${w.label} (${w.bsd} mm)`,w.bsd,false,w.id==='700c'));
+function tireChanged(){
+ const w=+$('width').value;
+ $('widthv').value=`${w} mm (${(w/25.4).toFixed(2)}")`;
+ circ=wheelCircumference(+$('wheel').value,w);$('circ').value=circ;chart();
+}
+$('wheel').onchange=tireChanged;
+$('width').oninput=tireChanged;
+$('circ').oninput=e=>{const v=+e.target.value;if(v>=800&&v<=3200){circ=v;chart()}};
+tireChanged();
 $('cad').oninput=e=>{cad=+e.target.value;$('cadv').value=cad;chart()};
 $('unit').onchange=e=>{unit=e.target.value;chart()};
 addEventListener('resize',chart);

@@ -35,3 +35,33 @@ test('stepPercent: jump between adjacent cogs', () => {
   assert.equal(stepPercent(13, 11), 18);
   assert.equal(stepPercent(46, 40), 15);
 });
+
+import { WHEEL_SIZES, wheelCircumference, TIRE_WIDTH_MIN, TIRE_WIDTH_MAX } from '../src/gearing.js';
+
+test('WHEEL_SIZES: ISO bead seat diameters', () => {
+  const bsd = Object.fromEntries(WHEEL_SIZES.map((w) => [w.id, w.bsd]));
+  assert.deepEqual(bsd, { 16: 305, 18: 355, 20: 406, 24: 507, 26: 559, '650b': 584, '700c': 622, 32: 686 });
+});
+
+test('wheelCircumference: 700c matches common rolling-circumference charts within 1%', () => {
+  const charts = { 25: 2105, 28: 2136, 32: 2168, 38: 2200, 45: 2234, 50: 2281 };
+  for (const [w, mm] of Object.entries(charts)) {
+    const est = wheelCircumference(622, +w);
+    assert.ok(Math.abs(est - mm) / mm < 0.01, `${w}mm: estimated ${est}, chart ${mm}`);
+  }
+});
+
+test('wheelCircumference: grows with width and with bead seat diameter', () => {
+  for (let w = TIRE_WIDTH_MIN; w < TIRE_WIDTH_MAX; w++) {
+    assert.ok(wheelCircumference(622, w + 1) > wheelCircumference(622, w));
+  }
+  assert.ok(wheelCircumference(686, 45) > wheelCircumference(622, 45));
+});
+
+test('wheelCircumference: stays physical at the extremes', () => {
+  // A 5" tire on a 26" rim: outer diameter should be roughly BSD + 2 * width.
+  const od = wheelCircumference(559, 127) / Math.PI;
+  assert.ok(Math.abs(od - (559 + 2 * 127)) < 2);
+  // Smallest wheel with the narrowest tire is still sensible.
+  assert.ok(wheelCircumference(305, 20) > 1000);
+});

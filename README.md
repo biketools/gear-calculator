@@ -4,7 +4,8 @@ A bicycle gear calculator that runs entirely in the browser. Drag numbered circl
 
 - Three views: columns, line and chart
 - Compare two setups side by side (Setup B is drawn in teal)
-- Tire size, circumference, cadence and mph / km/h
+- Wheel size (16" to 32", including 650B and 700c) and a tire width slider from 20 mm to 5", with an editable circumference
+- Cadence and mph / km/h
 - Keyboard accessible: arrow keys move a gear, Delete removes it
 - No build step, no dependencies, no tracking
 
@@ -51,3 +52,7 @@ Results are calculations, not engineering advice. Verify anything that matters b
 ## License
 
 [MIT](LICENSE)
+
+## About the wheel sizes
+
+Wheel sizes use the ISO bead seat diameter (16" = 305, 18" = 355, 20" = 406, 24" = 507, 26" = 559, 650B = 584, 700c / 29" = 622, 32" = 686 mm). Rolling circumference is estimated from the bead seat diameter and tire width. Real circumference varies with the tire, pressure and load, so you can type your own value into the circumference box. Note that some older "20 inch" (451) and "16 inch" (349) wheels use different bead seat diameters.
