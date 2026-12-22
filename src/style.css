@@ -40,3 +40,4 @@ nav a[aria-current]{color:var(--deep)}
 /* Standalone page: site-matching dark background and page padding. */
 html{background:#0f131d}
 main{padding:32px 24px 48px}
+.feedback{margin-top:32px;text-align:center}.feedback a{color:var(--bright)}
