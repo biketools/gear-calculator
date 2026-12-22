@@ -16,7 +16,7 @@ background:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px cal
 .out{opacity:.35}
 p{color:var(--mute);margin:6px 0}
 .controls{display:flex;flex-wrap:wrap;gap:20px;margin-top:18px}
-label{display:grid;gap:4px}
+label,.field{display:grid;gap:4px}
 select,input{font:inherit;color:var(--bright);background:var(--deep);border:1px solid var(--line);border-radius:0;padding:5px}
 input[type=range]{padding:0;width:200px;accent-color:var(--a)}
 nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
@@ -41,3 +41,23 @@ nav a[aria-current]{color:var(--deep)}
 html{background:#0f131d}
 main{padding:32px 24px 48px}
 .feedback{margin-top:32px;text-align:center}.feedback a{color:var(--bright)}
+
+/* ---- styled dropdown (replaces the native select) ---- */
+.dd{position:relative;min-width:150px}
+.dd-native{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
+.dd-btn{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;box-sizing:border-box;
+ font:inherit;color:var(--bright);background:var(--deep);border:1px solid var(--line);border-radius:0;
+ padding:5px 16px 5px 10px;cursor:pointer;text-align:left}
+.dd-btn:hover,.dd.open .dd-btn{border-color:#556385}
+.dd-btn:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.dd-chevron{flex:none;color:var(--ink);transition:transform .15s}
+.dd.open .dd-chevron{transform:rotate(180deg)}
+.dd-list{position:absolute;left:0;min-width:100%;width:max-content;max-width:min(360px,90vw);margin:4px 0 0;padding:4px 0;list-style:none;
+ background:var(--deep);border:1px solid #556385;border-radius:0;overflow-y:auto;z-index:6;
+ box-shadow:0 8px 24px rgba(0,0,0,.45);scrollbar-color:#404b66 #0f131d}
+.dd-list[hidden]{display:none}
+.dd.up .dd-list{bottom:100%;margin:0 0 4px}
+.dd-list li{padding:6px 16px 6px 10px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.dd-list li.active{background:var(--ctl);color:var(--bright)}
+.dd-list li[aria-selected=true]{color:var(--bright);box-shadow:inset 3px 0 0 var(--bright)}
+@media print{.dd-list{display:none}}

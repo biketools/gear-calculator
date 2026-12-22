@@ -1,3 +1,4 @@
+import { enhanceSelect } from './select.js';
 import { gearInches, speed as speedFor, totalRange, derailleurCapacity, stepPercent, WHEEL_SIZES, wheelCircumference } from './gearing.js';
 
 const $=id=>document.getElementById(id);
@@ -146,6 +147,8 @@ $('wheel').onchange=tireChanged;
 $('width').oninput=tireChanged;
 $('circ').oninput=e=>{const v=+e.target.value;if(v>=800&&v<=3200){circ=v;chart()}};
 tireChanged();
+enhanceSelect($('wheel'),'wheel-l');
+enhanceSelect($('unit'),'unit-l');
 $('cad').oninput=e=>{cad=+e.target.value;$('cadv').value=cad;chart()};
 $('unit').onchange=e=>{unit=e.target.value;chart()};
 addEventListener('resize',chart);
