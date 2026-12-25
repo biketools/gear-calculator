@@ -2,7 +2,7 @@
 
 A bicycle gear calculator that runs entirely in the browser. Drag numbered circles to change chainrings and cassette cogs, then hover a gear to see its gear inches and speed.
 
-- Three views: columns, line and chart
+- A column for every gear, on a gear inch scale
 - Compare two setups side by side (Setup B is drawn in teal)
 - Wheel size (16" to 32", including 27", 650B and 700c) and a tire width slider from 20 mm to 5", with an editable circumference
 - Cadence and mph / km/h
